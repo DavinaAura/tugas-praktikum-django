@@ -1,0 +1,80 @@
+{% extends 'toko/base.html' %}
+{% block title %}Kontak{% endblock %}
+
+{% block extra_style %}
+<style>
+    .page-header { background: #1a1a2e; color: #fff; padding: 36px 24px; }
+    .page-header-inner { max-width: 1000px; margin: 0 auto; }
+    .page-header h1 { font-size: 28px; font-weight: 800; }
+    .kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .kontak-item { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.07); display: flex; align-items: flex-start; gap: 18px; }
+    .kontak-icon { font-size: 36px; line-height: 1; }
+    .kontak-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+    .kontak-value { font-size: 16px; font-weight: 700; color: #1a1a2e; }
+    .kontak-sub { font-size: 13px; color: #999; margin-top: 4px; }
+    .jam-box { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.07); margin-top: 24px; }
+    .jam-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; }
+    .jam-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f3f8; font-size: 14px; }
+    .jam-row:last-child { border-bottom: none; }
+    .badge-open { background: #dcfce7; color: #166534; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge-closed { background: #fee2e2; color: #991b1b; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    @media (max-width: 640px) { .kontak-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-inner">
+        <div class="breadcrumb" style="color:#aab;"><a href="/" style="color:#e94560;">Beranda</a><span style="margin:0 6px;">/</span>Kontak</div>
+        <h1>📞 Hubungi Kami</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="kontak-grid">
+        <div class="kontak-item">
+            <div class="kontak-icon">📧</div>
+            <div>
+                <div class="kontak-label">Email</div>
+                <div class="kontak-value">info@techstore.id</div>
+                <div class="kontak-sub">Balas dalam 1×24 jam</div>
+            </div>
+        </div>
+        <div class="kontak-item">
+            <div class="kontak-icon">📱</div>
+            <div>
+                <div class="kontak-label">Telepon / WhatsApp</div>
+                <div class="kontak-value">2308107010052</div>
+                <div class="kontak-sub">Senin–Sabtu, 09.00–17.00 WIB</div>
+            </div>
+        </div>
+        <div class="kontak-item">
+            <div class="kontak-icon">📍</div>
+            <div>
+                <div class="kontak-label">Alamat</div>
+                <div class="kontak-value">Jl. Teknologi No. 24</div>
+                <div class="kontak-sub">Banda Aceh, Aceh 23111</div>
+            </div>
+        </div>
+        <div class="kontak-item">
+            <div class="kontak-icon">🌐</div>
+            <div>
+                <div class="kontak-label">Media Sosial</div>
+                <div class="kontak-value">@techstore.id</div>
+                <div class="kontak-sub">Instagram & Facebook</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="jam-box">
+        <div class="jam-title">🕐 Jam Operasional</div>
+        <div class="jam-row"><span>Senin – Jumat</span><span>09.00 – 17.00 WIB &nbsp;<span class="badge-open">Buka</span></span></div>
+        <div class="jam-row"><span>Sabtu</span><span>09.00 – 14.00 WIB &nbsp;<span class="badge-open">Buka</span></span></div>
+        <div class="jam-row"><span>Minggu & Hari Libur</span><span><span class="badge-closed">Tutup</span></span></div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;">
+        <a href="/" class="btn btn-secondary">← Kembali ke Beranda</a>
+    </div>
+</div>
+{% endblock %}

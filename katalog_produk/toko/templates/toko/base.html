@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Toko Online{% endblock %} — TechStore</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; line-height: 1.6; }
+
+        /* Navbar */
+        nav { background: #1a1a2e; padding: 14px 0; }
+        .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .nav-brand { color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+        .nav-brand span { color: #e94560; }
+        .nav-links a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; transition: color .2s; }
+        .nav-links a:hover, .nav-links a.active { color: #e94560; }
+
+        /* Container */
+        .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+
+        /* Card */
+        .card { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.07); margin-bottom: 24px; }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+        .btn-primary { background: #e94560; color: #fff; }
+        .btn-primary:hover { background: #c73651; }
+        .btn-secondary { background: #1a1a2e; color: #fff; }
+        .btn-secondary:hover { background: #2a2a4e; }
+        .btn-outline { background: transparent; color: #e94560; border: 2px solid #e94560; }
+        .btn-outline:hover { background: #e94560; color: #fff; }
+
+        /* Footer */
+        footer { background: #1a1a2e; color: #888; text-align: center; padding: 24px; font-size: 13px; margin-top: 40px; }
+        footer a { color: #e94560; text-decoration: none; }
+
+        /* Breadcrumb */
+        .breadcrumb { font-size: 13px; color: #888; margin-bottom: 20px; }
+        .breadcrumb a { color: #e94560; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { margin: 0 6px; }
+    </style>
+    {% block extra_style %}{% endblock %}
+</head>
+<body>
+<nav>
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">Tech<span>Store</span></a>
+        <div class="nav-links">
+            <a href="/" {% if request.path == '/' %}class="active"{% endif %}>Beranda</a>
+            <a href="/produk/" {% if '/produk' in request.path %}class="active"{% endif %}>Produk</a>
+            <a href="/kontak/" {% if request.path == '/kontak/' %}class="active"{% endif %}>Kontak</a>
+        </div>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>&copy; 2026 TechStore — Tugas Praktikum Proyek Perangkat Lunak &nbsp;|&nbsp; <a href="/kontak/">Hubungi Kami</a></p>
+</footer>
+</body>
+</html>

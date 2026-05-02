@@ -1,0 +1,58 @@
+{% extends 'toko/base.html' %}
+{% block title %}Beranda{% endblock %}
+
+{% block extra_style %}
+<style>
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%); color: #fff; padding: 72px 24px; text-align: center; }
+    .hero h1 { font-size: 40px; font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span { color: #e94560; }
+    .hero p { font-size: 16px; color: #aab; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .stats-row { display: flex; gap: 20px; justify-content: center; margin-bottom: 36px; flex-wrap: wrap; }
+    .stat-box { background: #fff; border-radius: 12px; padding: 20px 32px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .stat-box .num { font-size: 32px; font-weight: 800; color: #e94560; }
+    .stat-box .label { font-size: 13px; color: #888; }
+    .section-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; color: #1a1a2e; }
+    .produk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .produk-card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 12px rgba(0,0,0,.07); text-align: center; transition: transform .2s, box-shadow .2s; }
+    .produk-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .produk-emoji { font-size: 48px; margin-bottom: 12px; }
+    .produk-card h3 { font-size: 15px; margin-bottom: 6px; color: #1a1a2e; }
+    .produk-card .harga { color: #e94560; font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Selamat Datang di <span>TechStore</span></h1>
+    <p>Temukan produk teknologi terbaik dengan harga terjangkau. Kualitas terjamin, pengiriman cepat ke seluruh Indonesia.</p>
+    <div class="hero-btns">
+        <a href="/produk/" class="btn btn-primary">🛍️ Lihat Semua Produk</a>
+        <a href="/kontak/" class="btn btn-outline" style="color:#fff;border-color:#fff;">📞 Hubungi Kami</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stats-row">
+        <div class="stat-box"><div class="num">{{ total_produk }}+</div><div class="label">Produk Tersedia</div></div>
+        <div class="stat-box"><div class="num">1K+</div><div class="label">Pelanggan Puas</div></div>
+        <div class="stat-box"><div class="num">24/7</div><div class="label">Layanan Pelanggan</div></div>
+    </div>
+
+    <h2 class="section-title">✨ Produk Unggulan</h2>
+    <div class="produk-grid">
+        {% for produk in produk_unggulan %}
+        <div class="produk-card">
+            <div class="produk-emoji">{{ produk.gambar_emoji }}</div>
+            <h3>{{ produk.nama }}</h3>
+            <div class="harga">{{ produk.harga_fmt }}</div>
+            <a href="/produk/{{ produk.id }}/" class="btn btn-primary">Lihat Detail</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:32px;">
+        <a href="/produk/" class="btn btn-secondary">Lihat Semua Produk →</a>
+    </div>
+</div>
+{% endblock %}

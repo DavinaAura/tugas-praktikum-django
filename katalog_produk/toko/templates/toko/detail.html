@@ -1,0 +1,76 @@
+{% extends 'toko/base.html' %}
+{% block title %}{{ produk.nama|default:"Produk Tidak Ditemukan" }}{% endblock %}
+
+{% block extra_style %}
+<style>
+    .detail-layout { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+    .detail-img-box { background: #f0f3f8; border-radius: 12px; padding: 48px 32px; text-align: center; font-size: 96px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .detail-info { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .detail-kategori { font-size: 12px; background: #f0f3f8; color: #555; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 12px; }
+    .detail-nama { font-size: 24px; font-weight: 800; color: #1a1a2e; margin-bottom: 8px; }
+    .detail-harga { font-size: 28px; font-weight: 800; color: #e94560; margin: 16px 0; }
+    .detail-stok { font-size: 13px; color: #22c55e; margin-bottom: 20px; }
+    .detail-divider { border: none; border-top: 1px solid #f0f3f8; margin: 20px 0; }
+    .detail-desc-title { font-size: 14px; font-weight: 700; color: #555; margin-bottom: 8px; }
+    .detail-desc { font-size: 15px; color: #444; line-height: 1.7; }
+    .detail-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .lain-title { font-size: 20px; font-weight: 700; margin: 36px 0 18px; color: #1a1a2e; }
+    .lain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .lain-card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.07); display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; transition: box-shadow .2s; }
+    .lain-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+    .lain-emoji { font-size: 36px; }
+    .lain-info { flex: 1; }
+    .lain-nama { font-size: 13px; font-weight: 700; color: #1a1a2e; }
+    .lain-harga { font-size: 13px; color: #e94560; font-weight: 600; }
+    .not-found { text-align: center; padding: 60px 20px; }
+    @media (max-width: 640px) { .detail-layout { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumb"><a href="/">Beranda</a><span>/</span><a href="/produk/">Produk</a><span>/</span>{{ produk.nama|default:"Tidak Ditemukan" }}</div>
+
+    {% if produk %}
+    <div class="detail-layout">
+        <div class="detail-img-box">{{ produk.gambar_emoji }}</div>
+        <div class="detail-info">
+            <span class="detail-kategori">{{ produk.kategori }}</span>
+            <div class="detail-nama">{{ produk.nama }}</div>
+            <div class="detail-harga">{{ produk.harga_fmt }}</div>
+            <div class="detail-stok">✅ Stok tersedia: {{ produk.stok }} unit</div>
+            <hr class="detail-divider">
+            <div class="detail-desc-title">DESKRIPSI PRODUK</div>
+            <div class="detail-desc">{{ produk.deskripsi }}</div>
+            <div class="detail-actions">
+                <a href="/produk/" class="btn btn-outline">← Kembali</a>
+                <a href="/kontak/" class="btn btn-primary">📞 Hubungi Penjual</a>
+            </div>
+        </div>
+    </div>
+
+    {% if produk_lain %}
+    <div class="lain-title">Produk Lainnya</div>
+    <div class="lain-grid">
+        {% for p in produk_lain %}
+        <a href="/produk/{{ p.id }}/" class="lain-card">
+            <div class="lain-emoji">{{ p.gambar_emoji }}</div>
+            <div class="lain-info">
+                <div class="lain-nama">{{ p.nama }}</div>
+                <div class="lain-harga">{{ p.harga_fmt }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="card not-found">
+        <div style="font-size:64px;">😕</div>
+        <h2 style="margin:16px 0 8px;">Produk Tidak Ditemukan</h2>
+        <p style="color:#888; margin-bottom:24px;">Produk yang kamu cari tidak tersedia atau ID tidak valid.</p>
+        <a href="/produk/" class="btn btn-primary">← Kembali ke Daftar Produk</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
